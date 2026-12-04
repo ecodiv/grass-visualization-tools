@@ -8,4 +8,4 @@ By integrating these capabilities into GRASS, the tools reduce the need to expor
 The tools are designed for researchers, students and professionals working with spatial data across disciplines, including ecology, environmental sciences, geography and remote sensing. Individual addons published in the official GRASS Addons repository can be installed using the standard GRASS extension manager.
 
 
-![](images/logo.png)
+![](logo.png)
