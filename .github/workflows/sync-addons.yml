@@ -1,0 +1,111 @@
+name: Synchronize GRASS addons
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-addons
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout visualization repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - name: Synchronize selected addons
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          manifest=$(mktemp)
+
+          printf '# Upstream sources\n\n' > "$manifest"
+
+          sync_addons() {
+            local repository="$1"
+            local branch="$2"
+            shift 2
+
+            local upstream="$RUNNER_TEMP/${repository##*/}"
+
+            # Clone only the latest revision
+            git clone \
+              --depth 1 \
+              --filter=blob:none \
+              --sparse \
+              --branch "$branch" \
+              "https://github.com/${repository}.git" \
+              "$upstream"
+
+            # Download only the selected module directories
+            git -C "$upstream" sparse-checkout set -- "$@"
+
+            # Record the upstream revision
+            local sha
+            sha=$(git -C "$upstream" rev-parse HEAD)
+
+            printf -- '- [%s](https://github.com/%s/commit/%s) (`%s`)\n' \
+              "$repository" "$repository" "$sha" "$branch" \
+              >> "$manifest"
+
+            # Synchronize individual addons
+            for module in "$@"; do
+
+              if [[ ! -d "$upstream/$module" ]]; then
+                echo "ERROR: Module not found: $module"
+                exit 1
+              fi
+
+              echo "Synchronizing $module"
+
+              mkdir -p "$module"
+
+              rsync -a --delete \
+                "$upstream/$module/" \
+                "$module/"
+
+            done
+          }
+
+          # Official GRASS Addons repository
+          sync_addons OSGeo/grass-addons grass8 \
+            src/raster/r.barplot \
+            src/raster/r.boxplot \
+            src/raster/r.histogram \
+            src/raster/r.series.boxplot \
+            src/vector/v.boxplot \
+            src/vector/v.scatterplot \
+            src/temporal/t.rast.boxplot \
+            src/temporal/t.rast.line
+
+          # Stage changes
+          git add -A -- src
+
+          # Only continue if the addons have changed
+          if git diff --cached --quiet && [[ -f UPSTREAM.md ]]; then
+            echo "No changes detected."
+            exit 0
+          fi
+
+          # Save upstream provenance
+          cp "$manifest" UPSTREAM.md
+          git add UPSTREAM.md
+
+          # Commit and push
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # List the upstream revisions in the commit body
+          git commit \
+            -m "Synchronize GRASS visualization addons" \
+            -m "$(grep '^- ' "$manifest")"
+          git push

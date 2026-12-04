@@ -66,3 +66,7 @@ For addons maintained in the official GRASS Addons repository, issues and pull r
 - [Data exploration and visualization tools on Ecodiv.earth](https://ecodiv.earth/tools/visualisationgrass/)
 - [GRASS website](https://grass.osgeo.org/)
 - [Official GRASS Addons repository](https://github.com/OSGeo/grass-addons)
+
+## Acknowledgements
+
+The development of various addons in this collection has benefited from my work within the Innovative Bio-monitoring and Climate-robust Landscapes research groups at HAS green academy, as well as from support provided by the research projects COMBINED (NWO project <https://doi.org/10.61686/RBBAE06156> ) and [Save the tiger! Save the Grasslands! Save the Water!](https://savethetiger.nl/) (NWO project <https://doi.org/10.61686/UYHYF97856>).
