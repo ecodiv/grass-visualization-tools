@@ -1,7 +1,7 @@
 # grass-visualization-tools
 A collection of GRASS addons for exploratory data analysis and statistical visualization of raster, vector and spatio-temporal data.
 
-![](logo.png)
+![](https://raw.githubusercontent.com/ecodiv/grass-visualization-tools/f7d7ddf52eed9d1f073048f80316ff82755e5112/logo.png)
 
 ## What these tools can do for you
 
