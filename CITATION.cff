@@ -1,0 +1,52 @@
+# This CITATION.cff file was generated with cffinit.
+# Visit https://bit.ly/cffinit to generate yours today!
+
+cff-version: 1.2.0
+title: GRASS visualization tools
+message: >-
+  If you use this software, please cite it using the
+  metadata from this file.
+type: software
+authors:
+  - given-names: Paulo
+    family-names: van Breugel
+    email: p.vanbreugel@has.nl
+    affiliation: HAS green academy
+    orcid: 'https://orcid.org/0000-0001-9579-0831'
+repository-code: 'https://github.com/ecodiv/grass-visualization-tools'
+url: 'https://github.com/ecodiv/grass-visualization-tools'
+abstract: >-
+  GRASS Data Exploration and Visualization Tools is a
+  collection of open-source addons for the exploration and
+  visualization of spatial and spatio-temporal data directly
+  within GRASS.
+
+
+  The tools provide a range of statistical visualizations,
+  including boxplots, histograms, bar charts, scatterplots,
+  radar plots and time series plots. They facilitate the
+  exploration of data distributions, relationships between
+  variables, differences between spatial units and changes
+  over time.
+
+
+  By integrating these capabilities into GRASS, the tools
+  reduce the need to export data to external statistical
+  software and facilitate the integration of exploratory
+  data analysis and visualization into automated,
+  transparent and reproducible geospatial workflows.
+
+
+  The tools are designed for researchers, students and
+  professionals working with spatial data across
+  disciplines, including ecology, environmental sciences,
+  geography and remote sensing. Individual addons published
+  in the official GRASS Addons repository can be installed
+  using the standard GRASS extension manager.
+keywords:
+  - GRASS
+  - geospatial data science
+  - data visualization
+  - exploratory data analysis
+  - GIS
+license: GPL-2.0-or-later
